@@ -47,82 +47,75 @@
         color: #f6c85f;
         font-weight: 700;
       }
+      a { color: #ffb067; }
     </style>
   </head>
   <body>
     <h1>Cinderkin Privacy Policy</h1>
-    <p><strong>Effective Date:</strong> November 15, 2026 &nbsp;|&nbsp; <strong>App ID:</strong> <code>com.cinderkin.app</code></p>
+    <p><strong>Effective Date:</strong> December 7, 2026 &nbsp;|&nbsp; <strong>App ID:</strong> <code>com.cinderkin.app</code></p>
 
     <div class="box">
-      <strong>Plain-English Summary:</strong> Cinderkin does not require an account, email address, password, or phone number. Your habits, streaks, Focus sprints, and companion stats stay locally on your device. No advertisements or third-party data brokers exist in Cinderkin.
+      <strong>Plain-English Summary:</strong> You can play Cinderkin fully offline as a Solo Player, with no account. Then your habits, streaks and companion stay on your device only. If you choose to create a free account (email, Google or Discord), we store your email address, an account ID and your cloud save so you can sync and join Co-Op Raids. No ads, no data sales, no tracking across other apps. You can delete your account at any time.
     </div>
 
-    <h2>1. On-Device Local Storage (Offline-First)</h2>
+    <h2>1. Playing without an account (Solo Player)</h2>
     <p>
-      All core gameplay data—including your companion profile, habit titles, weekday schedules, equipped gear, reliquary unlocks, and Focus timer logs—is stored locally on your device via SQLite on Android or local browser storage on Web. On Android, automated cloud/ADB app-data backup is disabled (<code>android:allowBackup="false"</code>) to help protect local save integrity.
+      If you tap <strong>Continue as Solo Player</strong>, all gameplay data (companion profile, habit names, schedules, gear, relics, Focus logs) is stored only on your device. Nothing is sent to our servers. On Android, automatic cloud/ADB app-data backup is disabled (<code>android:allowBackup="false"</code>).
     </p>
 
-    <h2>2. Google Play Data Safety Summary</h2>
+    <h2>2. Optional account, Cloud Save and Co-Op Raids</h2>
+    <p>
+      Signing in is optional. If you create an account, we use <strong>Supabase</strong> (our hosting and sign-in provider) to process:
+    </p>
     <table>
       <thead>
-        <tr>
-          <th>Category</th>
-          <th>Collected Off-Device?</th>
-          <th>Purpose &amp; Control</th>
-        </tr>
+        <tr><th>Data</th><th>Why</th><th>When</th></tr>
       </thead>
       <tbody>
-        <tr>
-          <td>Personal Info (Name, Email, Phone)</td>
-          <td>No</td>
-          <td>No account or sign-in required.</td>
-        </tr>
-        <tr>
-          <td>Habit Titles &amp; Personal Goals</td>
-          <td>No</td>
-          <td>Stored strictly on-device; never sent to analytics or crash logs.</td>
-        </tr>
-        <tr>
-          <td>Random Device Telemetry ID &amp; App Actions</td>
-          <td>Optional (Opt-Out)</td>
-          <td>Anonymous PostHog product metrics over HTTPS; can be turned off in Calendar &rarr; Privacy &amp; Data.</td>
-        </tr>
-        <tr>
-          <td>Crash Stack Traces &amp; Device OS</td>
-          <td>When crashing</td>
-          <td>Sent over HTTPS via Sentry strictly to fix crashes and stability bugs.</td>
-        </tr>
-        <tr>
-          <td>Purchase History (Entitlements)</td>
-          <td>When purchasing</td>
-          <td>Processed by Google Play Billing and RevenueCat to unlock paid items without storing card numbers.</td>
-        </tr>
+        <tr><td>Email address</td><td>To create and secure your account, sign-in and password reset emails</td><td>Only if you sign up or sign in</td></tr>
+        <tr><td>Account ID and sign-in details (password stored only as a secure hash; or the basic profile Google or Discord shares when you choose them)</td><td>To sign you in</td><td>Only if you sign up or sign in</td></tr>
+        <tr><td>Cloud save (your game progress, including habit names and companion)</td><td>To sync your progress between devices</td><td>Only if you use Cloud Sync</td></tr>
+        <tr><td>Co-Op Raid data (companion name, companion and suit choice, damage dealt, join code)</td><td>To run raids with friends; other raid members see your companion name and damage</td><td>Only if you host or join a raid</td></tr>
+        <tr><td>Technical logs (such as IP address and time of requests)</td><td>Security and abuse prevention, kept by Supabase for a short time</td><td>When the app talks to our servers</td></tr>
       </tbody>
     </table>
-
-    <h2>3. Anonymous Product Telemetry (Opt-Out)</h2>
     <p>
-      To improve reliability and balance, production builds may send strictly pseudonymous interaction events (such as <code>onboarding_completed</code>, <code>quest_completed</code>, <code>daily_sweep_claimed</code>, <code>focus_completed</code>, or <code>paywall_opened</code>) under a randomly generated local identifier via <strong>PostHog</strong> over HTTPS encryption. We never attach email addresses, contacts, location data, habit titles, or personal notes to analytics events. You can disable telemetry anytime inside <strong>Calendar &rarr; Privacy &amp; Data</strong>.
+      All data is sent encrypted over HTTPS. We use this data only to provide the app's features (performing our agreement with you). We do not sell it, share it with advertisers, or use it to track you across other apps.
     </p>
 
-    <h2>4. Crash Diagnostics &amp; Store Billing</h2>
+    <h2>3. Analytics, crash reports and purchases</h2>
     <p>
-      Cinderkin integrates <strong>Sentry</strong> (<code>@sentry/react-native</code>) solely to capture unexpected exceptions and device OS versions so critical bugs can be fixed quickly. Optional Adventurer Pass upgrades and cosmetic packs are processed by <strong>Google Play Billing</strong> and <strong>RevenueCat</strong> using store receipts; Cinderkin never sees or stores credit card numbers.
+      The current version of Cinderkin does not include analytics, crash reporting or in-app purchases. If we add any of these in a future version, we will update this policy and the Google Play Data safety section first, and analytics will remain optional (you can turn it off in Calendar &rarr; Privacy &amp; Legal &rarr; Anonymous Analytics).
     </p>
 
-    <h2>5. Backups, Data Retention &amp; Your Deletion Rights</h2>
+    <h2 id="delete-account">4. Deleting your account and data</h2>
+    <p>You can delete your account and all data linked to it at any time:</p>
+    <ul>
+      <li><strong>In the app:</strong> open the <strong>Calendar</strong> tab &rarr; <strong>Account &amp; Cloud Sync</strong> &rarr; <strong>Delete Cloud Account</strong>, and tap it again to confirm.</li>
+      <li><strong>By email (no app needed):</strong> write to <a href="mailto:cinderkin.support@proton.me?subject=Delete%20my%20Cinderkin%20account">cinderkin.support@proton.me</a> with the subject <em>Delete my Cinderkin account</em>, from the email address of your account. We delete it within 30 days and confirm by email.</li>
+    </ul>
     <p>
-      You can export a device-transfer snapshot of your local progress or permanently erase all local data at any time from <strong>Calendar &rarr; Companion &amp; App Data</strong>, or by uninstalling Cinderkin from your device. Because Cinderkin creates no user accounts, there is no remote account profile to request deletion for.
+      Deleting your account permanently removes your sign-in account, your cloud save, your Co-Op Raid memberships and any raids you host. Data on your phone is removed with <strong>Start Fresh (New Pet)</strong> (Calendar &rarr; Companion &amp; Save) or by uninstalling the app. Short-lived server logs and backups are overwritten automatically after a limited time. More details: <a href="./delete-account.html">Delete your Cinderkin account</a>.
     </p>
 
-    <h2>6. Children&rsquo;s Privacy</h2>
+    <h2>5. How long we keep data</h2>
     <p>
-      Cinderkin is not directed to children under 13 (or the minimum digital consent age in your jurisdiction), and we do not knowingly collect personal information from children.
+      We keep account data and your cloud save for as long as your account exists. Raid data is kept while the raid exists. When you delete your account, it is removed as described above.
     </p>
 
-    <h2>7. Changes &amp; Contact</h2>
+    <h2>6. Your rights</h2>
     <p>
-      If we update this Privacy Policy, we will revise the effective date above and update the in-app disclosures. For privacy questions, contact the developer using the support email listed on Cinderkin&rsquo;s Google Play Store listing.
+      Depending on where you live (for example under the EU GDPR), you can ask to access, correct, export or delete your personal data, or object to how it is used. Email <a href="mailto:cinderkin.support@proton.me">cinderkin.support@proton.me</a>. You can also complain to your local data protection authority.
+    </p>
+
+    <h2>7. Children&rsquo;s privacy</h2>
+    <p>
+      Cinderkin is not directed to children under 13 (or the minimum digital consent age in your country), and we do not knowingly collect personal information from them. If you believe a child has created an account, contact us and we will delete it.
+    </p>
+
+    <h2>8. Changes and contact</h2>
+    <p>
+      If we change this policy, we will update the effective date above and the in-app disclosures. Questions: <a href="mailto:cinderkin.support@proton.me">cinderkin.support@proton.me</a>.
     </p>
   </body>
 </html>
